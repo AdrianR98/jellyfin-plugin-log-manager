@@ -1,7 +1,7 @@
 # Project boundaries
 
 - This repository is independent of Audio Transcoding Control.
-- Initial scope is architecture and roadmap; implement runtime features only when requested.
+- M1 is implemented. Diagnostic Sessions and anonymization remain outside the current implementation scope.
 - Target Jellyfin Server/Web 10.11.11. Do not imply support for newer versions without verification.
 - Logs are read-only. Do not delete originals, change logging settings, revoke credentials or alter playback.
 - Every data/export/session endpoint must enforce native administrator authorization.

@@ -46,5 +46,5 @@
     }
   ],
   "completeness": {"sourceBytes": "partial", "logicalRecords": "unknown", "diagnosticWindowCoverage": "unknown"},
-  "warnings": ["Illustrative format only. No diagnostic session or export implementation exists yet."]
+  "warnings": ["Future Diagnostic Session format illustration only. M1 implements raw-file exports, not diagnostic sessions."]
 }

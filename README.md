@@ -1,21 +1,53 @@
 # Jellyfin Log Manager
 
-An independent, administrator-only Jellyfin plugin project for selecting, copying and exporting server and FFmpeg logs. Initial target: **Jellyfin Server and Web 10.11.11**.
+Select, filter, copy and export complete Jellyfin server and FFmpeg log files from a native administrator dashboard. **Version 0.1.0.0 targets Jellyfin Server and Web 10.11.11.** This plugin is independent of Audio Transcoding Control.
 
-**Status: architecture and development planning. No installable plugin or release exists yet.** Audio Transcoding Control is not a dependency. No production server has been changed.
+## Install
 
-Planned assembly: `Jellyfin.Plugin.LogManager`. Initial implementation version: `0.1.0.0`, tag `v0.1.0`. One version sequence and one eventual catalog manifest; no separate release channels.
+1. Open Jellyfin **Dashboard → Plugins → Repositories → Add**.
+2. Add `https://raw.githubusercontent.com/AdrianR98/jellyfin-plugin-log-manager/main/manifest.json`.
+3. Find **Jellyfin Log Manager** in the catalog and install **0.1.0.0**.
+4. Restart Jellyfin yourself. Open **Dashboard → Plugins → Jellyfin Log Manager** in the sidebar.
 
-- [Architecture and security decisions](docs/architecture.md) (German)
-- [Upstream research and license review](docs/research.md)
-- [Development roadmap](docs/roadmap.md)
-- [Prepared verification cases](tests/README.md)
-- [Illustrative export manifest](docs/export-manifest.example.json)
+[Release and ZIP](https://github.com/AdrianR98/jellyfin-plugin-log-manager/releases/tag/v0.1.0) · [Catalog manifest](https://raw.githubusercontent.com/AdrianR98/jellyfin-plugin-log-manager/main/manifest.json)
 
-The proposed first version uses its own native dashboard page, checkbox selection, latest 5/10/20 selection, filename/type/date filters, file sizes, combined copy and ZIP export. English and German are planned. Diagnostic Sessions and optional anonymization are separate later steps.
+## Features
 
-Original logs remain read-only. Exports are explicit local user actions, with no automatic external upload. Anonymization cannot be assumed to remove every secret from arbitrary free text.
+- Checkboxes, select all filtered files, clear selection, latest 5/10/20.
+- Filename search, filename-based log type hints and local date/time filters using **file modification time**, not individual log-line timestamps.
+- File sizes and selected total. Filtering preserves selections and reports hidden selections. Latest 5/10/20 replaces the current selection using modified time, created time and filename.
+- Combined copy with unique file boundaries and per-file status. On unencrypted HTTP, a selectable text area and **Ctrl+C** provide the clipboard fallback.
+- ZIP export streams complete file snapshots and includes `export-manifest.json` with SHA256, bytes read, observed changes, rotation/truncation and errors. Check the manifest before assuming complete coverage.
+- English by default, optional German; native light/dark themes, keyboard focus and narrow layouts. [Screenshots](docs/m1.md#screenshots).
+
+Originals are never modified or deleted. Only authenticated administrators can access data and exports. No raw credentials are stored by the plugin, no tokens appear in download URLs, and nothing is automatically sent to an external service. **Raw exported logs can contain secrets; review them before sharing. There is no anonymization in M1.**
+
+## Limits and behavior
+
+Copy responses are limited to **8 MiB including boundaries/manifest**. The HTTP/unsupported-browser ZIP fallback is limited to **64 MiB of archive data**, with an additional conservative preflight estimate. Larger selections are disabled; export fewer files. A single file exceeding this fallback cannot be ZIP-downloaded by this page on insecure HTTP. Native Jellyfin's single-file log download remains available separately.
+
+Where available on a secure origin, the native browser file picker writes ZIP data directly to disk and avoids the Blob limit. Browser support and permissions vary. Picker denial/cancellation does not fall back to an unbounded buffer.
+
+Server defaults: 128 selected files, 512 MiB of source bytes, two concurrent exports and 120 seconds per streaming response. Administrators may change `MaxFilesPerExport`, `MaxExportMiB`, `MaxConcurrentExports`, `ExportTimeoutSeconds` through the regular plugin configuration API or its own XML configuration while stopped. Hard bounds: 256 files / 4096 MiB / four exports / 600 seconds. Catalog: at most 2000 files, 16 simultaneous administrator catalogs, references valid for 10 minutes. Reload expired references and review selections; stale selections are not silently reassigned.
+
+Files are read to the length captured at opening, with fixed buffers. Active appenders, rotation and copy-truncate prevent an atomic snapshot guarantee; changes detectable through handles are recorded. In-place writes or truncate-and-regrow races cannot always be reconstructed. A successful ZIP transfer does not prove a complete diagnostic session. File-name collisions, unsafe names and links are rejected with an unavailable-file count. Errors do not silently become an empty directory.
+
+**Verified runtime:** Windows, Jellyfin Server/Web 10.11.11 and Microsoft Edge over actual insecure HTTP, including clipboard and download fallback. The Linux handle adapter passed focused musl tests for statx identity, symlink rejection, rotation, append and truncate; it requires procfs/statx. A full Linux Jellyfin runtime was not tested. Other operating systems fail closed. No compatibility claim for newer Jellyfin versions.
+
+## Uninstall
+
+Uninstall **Jellyfin Log Manager** through Dashboard → Plugins and restart Jellyfin. Only this plugin's package/configuration belongs to it; it never changes the web installation or original logs. No Diagnostic Session database or export spool is created. Downloaded copies belong to the administrator and remain where saved.
+
+## Development
+
+.NET SDK 9 is required. `dotnet test -c Release` builds and runs the focused automated cases. `python scripts/package.py` creates the allowlisted release ZIP and checksums under ignored `work/` and updates the catalog manifest. No host DLLs, PDBs, credentials, raw lab logs or development dependencies enter the package.
+
+- [M1 implementation and runtime evidence](docs/m1.md)
+- [Architecture](docs/architecture.md), [source/license research](docs/research.md), [roadmap](docs/roadmap.md)
+- [Tests and isolated lab reproduction](tests/README.md)
+
+One version sequence, one permanent GUID and one manifest. No separate Stable/Preview/RC channels or CI workflows.
 
 ## License
 
-Original project material is licensed under **GPL-3.0-only**; see [LICENSE](LICENSE). Upstream projects were inspected, but no upstream implementation code was copied. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+Original project code and documents: **GPL-3.0-only**, [LICENSE](LICENSE). No third-party plugin/web implementation was copied. Host/build dependency notices: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

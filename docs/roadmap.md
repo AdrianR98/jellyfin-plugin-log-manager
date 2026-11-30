@@ -1,16 +1,18 @@
 # Entwicklungsroadmap
 
-Stand: 30.11.2026. Reihenfolge bewusst einfach; keine separaten Release-Kanäle und keine CI-Einführung. Noch kein installierbares Plugin.
+Stand: 30.11.2026. M1 implementiert und für Version 0.1.0.0 geprüft. Reihenfolge bewusst einfach; keine separaten Release-Kanäle und keine CI-Einführung. [Nachweise](m1.md).
 
-## M0 – Projekt und Architektur (dieser Stand)
+## M0 – Projekt und Architektur (abgeschlossen)
 
 Abgeschlossen: unabhängige Projektmetadaten, gepinnte Quellcode-/Lizenzrecherche, Entscheidung für eigene native Dashboard-Seite, Export-/Sicherheitsarchitektur, Diagnostic-Session-Konzept und vorbereitete synthetische Testfälle.
 
 Ergebnis sind Dokumente und Fixtures. Keine Produktionslogs importiert, keine Runtime-Funktionen oder Testsuite vorgetäuscht. Native Log-UI-Injektion ist keine Voraussetzung.
 
-## M1 – MVP, Zielversion 0.1.0.0
+## M1 – MVP, Version 0.1.0.0 (implementiert)
 
-1. Kleine Plugin-Struktur mit eigener einmaliger GUID, `Jellyfin.Plugin.LogManager`, net9.0, Jellyfin 10.11.11. Native Menüseite, eingebettete Ressourcen, EN/DE. GUID erst bei Implementierungsbeginn festlegen und anschließend erhalten.
+Eigene GUID: `6577b3b3-0a8d-42c0-88c5-e38ae3b23974`. 26 automatisierte Fälle bestanden; native Windows-Laufzeitprüfung mit EN/DE, echtem HTTP-Clipboard-/ZIP-Fallback, hell/dunkel, 390-px-Layout, Fehlerbehandlung und Abbruch erfolgreich. Das bestehende Formatbeispiel für Diagnostic Sessions ist weiterhin ein Zukunftsentwurf; echte M1-Exporte enthalten nur Rohdatei-Momentaufnahmen. Öffentliche Kataloginstallation wird im abschließenden Nachweis protokolliert.
+
+1. Kleine Plugin-Struktur mit eigener dauerhafter GUID, `Jellyfin.Plugin.LogManager`, net9.0, Jellyfin 10.11.11. Native Menüseite, eingebettete Ressourcen, EN/DE.
 2. Früh die schwierigen Grenzen prüfen: native Admin-Autorisierung, sicherer Dateikatalog, authentifizierter Streaming-Download/Browser-Fallback und feste Speicherlimits. Bei fehlendem Schutz keinen öffentlichen Export freigeben.
 3. Checkbox-Auswahl, Alle/Keine/Letzte 5/10/20, Name/Typ/Dateiänderungszeit, Einzel- und Gesamtgröße. Unsichtbare Auswahlen transparent halten.
 4. Kombiniertes Kopieren mit Dateitrennern und HTTP-Fallback; Rohdatei-ZIP mit Manifest, begrenztem Browser-Fallback, SHA256 und nachvollziehbaren Teilfehlern. Kein Log-Inhalt wird automatisch gekürzt.

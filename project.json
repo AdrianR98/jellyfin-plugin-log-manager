@@ -5,8 +5,10 @@
   "initialVersion": "0.1.0.0",
   "targetServerVersion": "10.11.11",
   "targetWebVersion": "10.11.11",
-  "plannedTargetFramework": "net9.0",
-  "status": "architecture-only",
+  "targetFramework": "net9.0",
+  "version": "0.1.0.0",
+  "pluginGuid": "6577b3b3-0a8d-42c0-88c5-e38ae3b23974",
+  "status": "m1-implemented",
   "license": "GPL-3.0-only",
   "defaultLanguage": "en",
   "languages": ["en", "de"]

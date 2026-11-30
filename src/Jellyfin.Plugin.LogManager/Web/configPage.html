@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Jellyfin Log Manager</title></head><body>
+<div id="JLMPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-button,emby-input,emby-select">
+<style>
+#JLMPage{--jlm-line:rgba(128,128,128,.32);--jlm-panel:rgba(128,128,128,.08);--jlm-accent:var(--theme-primary-color,#009b92);line-height:1.5;color:inherit}
+#JLMPage *{box-sizing:border-box}#JLMPage [hidden]{display:none!important}
+#JLMPage .content-primary{max-width:1200px;margin:auto;padding:1.5rem}
+#JLMPage h1,#JLMPage h2,#JLMPage p{margin:0}#JLMPage h1{font-size:1.7rem}#JLMPage h2{font-size:1.05rem}
+#JLMPage .jlm-header,#JLMPage .jlm-toolbar,#JLMPage .jlm-selection{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
+#JLMPage .jlm-header{justify-content:space-between;margin-bottom:1rem}#JLMPage .jlm-title{display:flex;gap:.7rem;align-items:center}
+#JLMPage .jlm-icon{width:2rem;height:2rem;fill:none;stroke:currentColor;stroke-width:1.6;color:var(--jlm-accent)}
+#JLMPage .jlm-panel{border:1px solid var(--jlm-line);border-radius:.8rem;padding:1rem;margin:1rem 0;background:var(--jlm-panel)}
+#JLMPage .jlm-filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:1rem}
+#JLMPage label{display:block}#JLMPage .jlm-caption{display:block;font-size:.9rem;margin-bottom:.35rem}
+#JLMPage input,#JLMPage select,#JLMPage textarea,#JLMPage button{font:inherit;color:inherit}
+#JLMPage input:not([type=checkbox]),#JLMPage select,#JLMPage textarea{width:100%;background:var(--jlm-panel);border:1px solid var(--jlm-line);border-radius:.35rem;padding:.55rem}
+#JLMPage option{color:CanvasText;background:Canvas}
+#JLMPage button{border:1px solid var(--jlm-line);border-radius:.4rem;background:var(--jlm-panel);padding:.55rem .8rem;cursor:pointer}
+#JLMPage button:hover:enabled{border-color:var(--jlm-accent)}#JLMPage button:disabled{opacity:.45;cursor:not-allowed}
+#JLMPage .jlm-primary{background:var(--jlm-accent);color:#fff}#JLMPage :focus-visible{outline:3px solid var(--jlm-accent);outline-offset:3px}
+#JLMPage .jlm-small{font-size:.85rem;opacity:.8}#JLMPage .jlm-note{margin-top:.7rem}
+#JLMPage .jlm-selection{justify-content:space-between;margin:.8rem 0;font-weight:600}
+#JLMPage .jlm-list{display:grid;gap:.5rem;margin:1rem 0;list-style:none;padding:0}
+#JLMPage .jlm-row{display:flex;gap:.85rem;align-items:flex-start;border:1px solid var(--jlm-line);border-radius:.6rem;padding:.8rem;cursor:pointer}
+#JLMPage .jlm-row:has(input:checked){border-color:var(--jlm-accent);box-shadow:inset 3px 0 var(--jlm-accent)}
+#JLMPage input[type=checkbox]{width:1.25rem;height:1.25rem;margin:.2rem 0;flex:none;accent-color:var(--jlm-accent)}
+#JLMPage .jlm-file{min-width:0;flex:1}#JLMPage .jlm-filename{display:block;overflow-wrap:anywhere;font-weight:600}
+#JLMPage .jlm-meta{display:flex;gap:1rem;flex-wrap:wrap;font-size:.85rem;opacity:.8}#JLMPage .jlm-warning{color:var(--theme-warning-color,#c78a19)}
+#JLMPage .jlm-error{border-left:4px solid #d34949;padding:.6rem .85rem;margin:.7rem 0}#JLMPage #jlmStatus{min-height:1.6rem;margin:.8rem 0}
+#JLMPage textarea{min-height:15rem;max-height:30rem;resize:vertical;font-family:monospace;font-size:.85rem}#JLMPage .jlm-language{width:9rem}
+@media(max-width:850px){#JLMPage .jlm-filters{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){#JLMPage .content-primary{padding:4rem 1rem 1rem}#JLMPage .jlm-filters{grid-template-columns:1fr}#JLMPage h1{font-size:1.35rem}#JLMPage .jlm-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){#JLMPage *{scroll-behavior:auto}}
+</style>
+<div class="content-primary">
+ <header class="jlm-header"><div><div class="jlm-title"><svg class="jlm-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg><h1>Jellyfin Log Manager</h1></div><p class="jlm-small">0.1.0.0 · Jellyfin 10.11.11</p></div>
+ <label class="jlm-language"><span class="jlm-caption" data-i18n="language">Language</span><select id="jlmLanguage"><option value="en">English</option><option value="de">Deutsch</option></select></label></header>
+ <p data-i18n="intro">Select complete server and FFmpeg log files. Originals are never changed.</p>
+ <section class="jlm-panel" aria-labelledby="jlmFiltersTitle"><h2 id="jlmFiltersTitle" data-i18n="filters">Filter files</h2>
+ <div class="jlm-filters jlm-note">
+  <label><span class="jlm-caption" data-i18n="search">Filename search</span><input id="jlmSearch" type="search" maxlength="256" autocomplete="off"></label>
+  <label><span class="jlm-caption" data-i18n="type">Log type (filename hint)</span><select id="jlmType"><option value="all" data-i18n="allTypes">All types</option><option value="server" data-i18n="server">Server</option><option value="transcode">FFmpeg Transcode</option><option value="directstream">FFmpeg DirectStream</option><option value="other" data-i18n="other">Other FFmpeg</option><option value="unknown" data-i18n="unknown">Unknown</option></select></label>
+  <label><span class="jlm-caption" data-i18n="from">Modified from (inclusive)</span><input id="jlmFrom" type="datetime-local"></label>
+  <label><span class="jlm-caption" data-i18n="until">Modified until (exclusive)</span><input id="jlmUntil" type="datetime-local"></label>
+ </div><p class="jlm-small jlm-note" id="jlmTimeHelp"></p><p id="jlmFilterError" class="jlm-error" role="alert" hidden></p>
+ <div class="jlm-toolbar jlm-note"><button type="button" id="jlmReset" data-i18n="reset">Clear filters</button><button type="button" id="jlmReload" data-i18n="reload">Reload files</button></div></section>
+ <div class="jlm-toolbar" aria-label="Selection"><button type="button" id="jlmAll" data-i18n="selectAll">Select all filtered files</button><button type="button" id="jlmNone" data-i18n="selectNone">Clear selection</button><button type="button" data-latest="5" data-i18n="last5">Latest 5</button><button type="button" data-latest="10" data-i18n="last10">Latest 10</button><button type="button" data-latest="20" data-i18n="last20">Latest 20</button></div>
+ <p class="jlm-small jlm-note" data-i18n="latestHelp">Latest selection replaces the current selection, using modified time, created time and filename. Filters do not clear existing selections.</p>
+ <div class="jlm-selection"><span id="jlmCounts"></span><span id="jlmTotal"></span></div>
+ <p id="jlmCatalogWarning" class="jlm-warning" role="status" hidden></p>
+ <div class="jlm-toolbar"><button type="button" id="jlmCopy" class="jlm-primary" data-i18n="copy">Copy selected logs</button><button type="button" id="jlmZip" class="jlm-primary" data-i18n="zip">Download ZIP</button><button type="button" id="jlmCancel" data-i18n="cancel" hidden>Cancel operation</button></div>
+ <p class="jlm-small jlm-note" data-i18n="privacy">Raw logs can contain secrets. Nothing is uploaded externally. Review files before sharing.</p>
+ <p id="jlmLimits" class="jlm-small jlm-note"></p><p id="jlmStatus" role="status" aria-live="polite"></p>
+ <section id="jlmManual" class="jlm-panel" hidden><h2 data-i18n="manual">Manual copy</h2><p data-i18n="manualHelp">Press Ctrl+C (or use your device's Copy action) to copy the selected text. No content was cut.</p><label><span class="jlm-caption" data-i18n="combined">Combined log text</span><textarea id="jlmText" readonly spellcheck="false"></textarea></label><button type="button" id="jlmCloseText" data-i18n="closeText">Close and clear text</button></section>
+ <ul id="jlmFiles" class="jlm-list" aria-label="Log files"></ul><p id="jlmEmpty" data-i18n="empty" hidden>No matching log files.</p>
+</div>
+<script>
+(function () {
+ 'use strict';
+ const page=document.getElementById('JLMPage'); if(!page)return;
+ if(page.__jlm)page.__jlm.dispose();
+ const $=id=>page.querySelector('#jlm'+id), selected=new Set(), listeners=[];
+ let files=[], available=new Set(), loaded=false, busy=false, disposed=false, controller=null, language='en', limits={maxFiles:128,maxBytes:536870912}, copyLimit=8388608, browserLimit=67108864, lastCatalog=null;
+ const words={
+ en:{language:'Language',intro:'Select complete server and FFmpeg log files. Originals are never changed.',filters:'Filter files',search:'Filename search',type:'Log type (filename hint)',allTypes:'All types',server:'Server',other:'Other FFmpeg',unknown:'Unknown',from:'Modified from (inclusive)',until:'Modified until (exclusive)',reset:'Clear filters',reload:'Reload files',selectAll:'Select all filtered files',selectNone:'Clear selection',last5:'Latest 5',last10:'Latest 10',last20:'Latest 20',latestHelp:'Latest selection replaces the current selection, using modified time, created time and filename. Filters do not clear existing selections.',copy:'Copy selected logs',zip:'Download ZIP',cancel:'Cancel operation',privacy:'Raw logs can contain secrets. Nothing is uploaded externally. Review files before sharing.',manual:'Manual copy',manualHelp:"Press Ctrl+C (or use your device's Copy action) to copy the selected text. No content was cut.",combined:'Combined log text',closeText:'Close and clear text',empty:'No matching log files.',timeHelp:'File modification time, not log-line time. Local time zone: {zone}. Selected files are exported whole.',counts:'{shown} visible / {known} available · {selected} selected ({hidden} hidden)',total:'Selected size: {size}',missing:'Unavailable selected file — clear this selection or reload.',catalogWarning:'{unavailable} inaccessible files; catalog limit reached: {limited}. Unavailable files were not silently exported.',loading:'Loading files…',ready:'Files loaded. Select files to copy or export.',working:'Preparing export…',copied:'Combined logs copied. Invalid UTF-8 is replaced for text; ZIP preserves original bytes.',fallback:'Automatic clipboard access is unavailable. Use the selected text below and press Ctrl+C.',downloaded:'ZIP download completed. Check export-manifest.json for completeness and per-file errors.',cancelled:'Operation cancelled.',invalidRange:'The end must be later than the start. Check both date fields.',limits:'Copy response: {copy}. Browser download fallback: {browser}. Server: {server}, {count} files. Large downloads need a supported secure file picker or a smaller selection.',choose:'Choose at least one available file. Unavailable selections must be cleared.',size:'Selection exceeds the file/count limit. Split it into smaller exports.',error:'Operation failed: {reason}. Existing selection was retained.',auth:'Administrator access is required. Sign in again if your session expired.',expired:'File references expired or changed. Reload files and review the selection.',timeout:'Request timed out. Retry or use a smaller selection.',unavailable:'The log directory or selected files are unavailable.',busy:'Another export is running. Retry shortly.',network:'Network or server error',unknownStatus:'unknown',limited:'yes',notLimited:'no'},
+ de:{language:'Sprache',intro:'Vollständige Server- und FFmpeg-Protokolle auswählen. Originaldateien bleiben unverändert.',filters:'Dateien filtern',search:'Dateinamen suchen',type:'Logtyp (Hinweis aus Dateiname)',allTypes:'Alle Typen',server:'Server',other:'Sonstige FFmpeg',unknown:'Unbekannt',from:'Geändert ab (einschließlich)',until:'Geändert bis (ausschließlich)',reset:'Filter zurücksetzen',reload:'Dateien neu laden',selectAll:'Alle gefilterten Dateien auswählen',selectNone:'Auswahl aufheben',last5:'Letzte 5',last10:'Letzte 10',last20:'Letzte 20',latestHelp:'Die Auswahl der neuesten Dateien ersetzt die bisherige Auswahl; sortiert nach Änderung, Erstellung und Dateiname. Filter löschen keine Auswahl.',copy:'Ausgewählte Protokolle kopieren',zip:'ZIP herunterladen',cancel:'Vorgang abbrechen',privacy:'Rohprotokolle können Geheimnisse enthalten. Keine automatische externe Übertragung. Dateien vor dem Teilen prüfen.',manual:'Manuell kopieren',manualHelp:'Strg+C drücken oder die Kopierfunktion des Geräts verwenden. Der markierte Text wurde nicht gekürzt.',combined:'Zusammengefasster Protokolltext',closeText:'Text schließen und leeren',empty:'Keine passenden Protokolldateien.',timeHelp:'Datei-Änderungszeit, keine zeilenbezogene Zeitfilterung. Lokale Zeitzone: {zone}. Ausgewählte Dateien werden vollständig exportiert.',counts:'{shown} sichtbar / {known} verfügbar · {selected} ausgewählt ({hidden} ausgeblendet)',total:'Ausgewählte Größe: {size}',missing:'Ausgewählte Datei nicht verfügbar — Auswahl aufheben oder neu laden.',catalogWarning:'{unavailable} Dateien nicht zugänglich; Kataloglimit erreicht: {limited}. Nicht verfügbare Dateien wurden nicht stillschweigend exportiert.',loading:'Dateien werden geladen…',ready:'Dateien geladen. Dateien zum Kopieren oder Exportieren auswählen.',working:'Export wird vorbereitet…',copied:'Zusammengefasste Protokolle kopiert. Ungültiges UTF-8 wird im Text ersetzt; ZIP erhält die Originalbytes.',fallback:'Automatischer Clipboard-Zugriff nicht verfügbar. Den markierten Text unten mit Strg+C kopieren.',downloaded:'ZIP-Download abgeschlossen. export-manifest.json auf Vollständigkeit und Dateifehler prüfen.',cancelled:'Vorgang abgebrochen.',invalidRange:'Das Ende muss nach dem Beginn liegen. Beide Zeitfelder prüfen.',limits:'Kopierantwort: {copy}. Browser-Download-Fallback: {browser}. Server: {server}, {count} Dateien. Große Downloads benötigen einen unterstützten sicheren Dateidialog oder eine kleinere Auswahl.',choose:'Mindestens eine verfügbare Datei auswählen. Nicht verfügbare Auswahlen zuvor aufheben.',size:'Dateianzahl oder Größenlimit überschritten. Auswahl in kleinere Exporte aufteilen.',error:'Vorgang fehlgeschlagen: {reason}. Die bestehende Auswahl bleibt erhalten.',auth:'Administratorzugriff erforderlich. Bei abgelaufener Sitzung erneut anmelden.',expired:'Dateireferenzen abgelaufen oder geändert. Dateien neu laden und Auswahl prüfen.',timeout:'Zeitlimit überschritten. Erneut versuchen oder weniger Dateien auswählen.',unavailable:'Log-Verzeichnis oder ausgewählte Dateien nicht verfügbar.',busy:'Ein anderer Export läuft. Bitte gleich erneut versuchen.',network:'Netzwerk- oder Serverfehler',unknownStatus:'unbekannt',limited:'ja',notLimited:'nein'}
+ };
+ function t(key,values={}){return (words[language][key]||words.en[key]||key).replace(/\{(\w+)\}/g,(_,k)=>String(values[k]??''));}
+ function bytes(value){const units=['B','KiB','MiB','GiB'];let unit=0;while(value>=1024&&unit<units.length-1){value/=1024;unit++;}return new Intl.NumberFormat(language,{maximumFractionDigits:1}).format(value)+' '+units[unit];}
+ function status(key,values={},error=false){if(disposed)return;$('Status').textContent=t(key,values);$('Status').className=error?'jlm-error':'';}
+ function listen(el,event,fn){el.addEventListener(event,fn);listeners.push(()=>el.removeEventListener(event,fn));}
+ function client(){if(typeof ApiClient==='undefined'||typeof ApiClient.getUrl!=='function'||typeof ApiClient.accessToken!=='function')throw {code:'api-unavailable'};return ApiClient;}
+ function filters(){const from=$('From').value,until=$('Until').value;return {search:$('Search').value,type:$('Type').value,fromUtc:from?new Date(from).toISOString():null,untilUtc:until?new Date(until).toISOString():null,timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'};}
+ function validRange(){return !$('From').value||!$('Until').value||new Date($('Until').value)>new Date($('From').value);}
+ function visible(){if(!validRange())return [];const f=filters();return files.filter(x=>(available.has(x.id)||selected.has(x.id))&&x.name.toLocaleLowerCase().includes(f.search.toLocaleLowerCase())&&(f.type==='all'||x.type===f.type)&&(!f.fromUtc||new Date(x.modifiedUtc)>=new Date(f.fromUtc))&&(!f.untilUtc||new Date(x.modifiedUtc)<new Date(f.untilUtc)));}
+ function selection(){return files.filter(x=>selected.has(x.id));}
+ function pickerAvailable(){return window.isSecureContext&&typeof window.showSaveFilePicker==='function';}
+ function render(){
+  if(disposed)return;
+  const focusFile=page.contains(document.activeElement)?document.activeElement?.dataset?.file:null;
+  const view=visible(), list=$('Files');list.replaceChildren();
+  for(const file of view){const li=document.createElement('li'),label=document.createElement('label'),box=document.createElement('input'),body=document.createElement('span'),name=document.createElement('span'),meta=document.createElement('span');
+   label.className='jlm-row';box.type='checkbox';box.checked=selected.has(file.id);box.dataset.file=file.id;box.disabled=busy;box.setAttribute('aria-label',file.name);
+   body.className='jlm-file';name.className='jlm-filename';name.textContent=file.name;meta.className='jlm-meta';
+   const date=new Date(file.modifiedUtc);meta.textContent=(words[language][file.type]||({transcode:'FFmpeg Transcode',directstream:'FFmpeg DirectStream'}[file.type])||file.type)+' · '+bytes(file.size)+' · '+date.toLocaleString(language)+' '+(Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC');
+   body.append(name,meta);if(!available.has(file.id)){const warning=document.createElement('span');warning.className='jlm-warning';warning.textContent=t('missing');body.append(warning);}
+   label.append(box,body);li.append(label);list.append(li);
+  }
+  if(focusFile)list.querySelector('input[data-file="'+focusFile+'"]')?.focus({preventScroll:true});
+  const chosen=selection(), total=chosen.reduce((n,x)=>n+x.size,0), hidden=chosen.filter(x=>!view.some(v=>v.id===x.id)).length, absent=chosen.some(x=>!available.has(x.id));
+  $('Counts').textContent=t('counts',{shown:view.length,known:available.size,selected:selected.size,hidden});$('Total').textContent=t('total',{size:bytes(total)});
+  $('Empty').hidden=!loaded||view.length!==0;$('FilterError').hidden=validRange();$('FilterError').textContent=t('invalidRange');
+  const invalid=busy||!loaded||!validRange()||!selected.size||absent||selected.size>limits.maxFiles||total>limits.maxBytes;
+  $('Copy').disabled=invalid||total+selected.size*4096+16384>copyLimit;
+  $('Zip').disabled=invalid||(!pickerAvailable()&&total+Math.ceil(total/100)+selected.size*4096+16384>browserLimit);
+  for(const el of page.querySelectorAll('[data-latest],#jlmAll'))el.disabled=busy||!loaded||!validRange();
+  $('None').disabled=busy||!selected.size;$('Reload').disabled=busy;$('Cancel').hidden=!busy;
+  $('Limits').textContent=t('limits',{copy:bytes(copyLimit),browser:bytes(browserLimit),server:bytes(limits.maxBytes),count:limits.maxFiles});
+  $('TimeHelp').textContent=t('timeHelp',{zone:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'});
+  $('CatalogWarning').hidden=!lastCatalog||(!lastCatalog.unavailableFiles&&!lastCatalog.catalogLimited&&!absent);
+  $('CatalogWarning').textContent=absent?t('missing'):lastCatalog?t('catalogWarning',{unavailable:lastCatalog.unavailableFiles,limited:t(lastCatalog.catalogLimited?'limited':'notLimited')}):'';
+ }
+ function translate(){page.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n);});page.lang=language;render();}
+ function failure(error){if(error.name==='AbortError'){status('cancelled');return;}const code=error.code||'network',http=error.status??t('unknownStatus');
+  const reason=error.status===401||error.status===403?t('auth'):['catalog-expired-reload','file-reference-unavailable','file-replaced-reload'].includes(code)?t('expired'):code==='export-size-limit'||code==='browser-size-limit'?t('size'):code==='export-busy'||code==='catalog-busy'?t('busy'):code==='request-timeout'?t('timeout'):code.includes('unavailable')?t('unavailable'):t('network');
+  console.warn('[JLM:UI] operation failed; code='+(/^[a-z-]+$/.test(code)?code:'unknown')+'; HTTP='+http);status('error',{reason:reason+' (HTTP '+http+')'},true);
+ }
+ async function request(path,body){const api=client(),headers={'X-Emby-Token':api.accessToken()};if(body)headers['Content-Type']='application/json';
+  const response=await fetch(api.getUrl('LogManager/'+path),{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined,signal:controller.signal,cache:'no-store',credentials:'same-origin'});
+  if(!response.ok){let code='http-error';try{const json=await response.json();if(typeof json.code==='string')code=json.code;}catch{}throw {code,status:response.status};}return response;
+ }
+ async function load(){if(busy)return;busy=true;controller=new AbortController();status('loading');render();let timeout=false;const timer=setTimeout(()=>{timeout=true;controller.abort();},30000);
+  try{const data=await (await request('Files')).json();if(disposed)return;if(!Array.isArray(data.files))throw {code:'invalid-response'};
+   available=new Set(data.files.map(x=>x.id));const missing=files.filter(x=>selected.has(x.id)&&!available.has(x.id));files=data.files.concat(missing);limits=data.limits;copyLimit=data.copyLimitBytes;browserLimit=data.browserLimitBytes;lastCatalog=data;loaded=true;status('ready');
+  }catch(e){failure(timeout?{code:'request-timeout'}:e);}finally{clearTimeout(timer);busy=false;controller=null;render();}
+ }
+ async function readBounded(response,limit,sink){const reader=response.body.getReader();let count=0;const chunks=[];try{while(true){const {value,done}=await reader.read();if(done)break;count+=value.byteLength;if(count>limit){await reader.cancel();throw {code:'browser-size-limit'};}if(sink)await sink.write(value);else chunks.push(value);}return chunks;}finally{reader.releaseLock();}}
+ async function runExport(format){
+  if(busy||!validRange()||!selected.size)return;let writer=null;
+  // Open the native picker during the user gesture, before asynchronous network work.
+  if(format==='zip'&&pickerAvailable()){try{const handle=await window.showSaveFilePicker({suggestedName:'jellyfin-logs.zip',types:[{description:'ZIP',accept:{'application/zip':['.zip']}}]});writer=await handle.createWritable();}catch(e){failure(e);return;}}
+  busy=true;controller=new AbortController();status('working');render();
+  const timer=setTimeout(()=>controller?.abort(),(limits.timeoutSeconds+15)*1000);
+  try{const body={fileIds:Array.from(selected),format,filters:filters()},response=await request('Exports',body);
+   if(format==='text'){const parts=await readBounded(response,copyLimit),text=new TextDecoder('utf-8').decode(await new Blob(parts).arrayBuffer());if(disposed||controller.signal.aborted)throw new DOMException('Aborted','AbortError');let copied=false;
+    if(window.isSecureContext&&navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(text);copied=true;}catch{}}
+    if(disposed||controller.signal.aborted)throw new DOMException('Aborted','AbortError');if(copied){$('Text').value='';$('Manual').hidden=true;status('copied');}else{$('Text').value=text;$('Manual').hidden=false;$('Text').focus();$('Text').select();status('fallback');}
+   }else{const parts=await readBounded(response,writer?limits.maxBytes+Math.ceil(limits.maxBytes/100)+2097152:browserLimit,writer);
+    if(writer){await writer.close();writer=null;}else{const url=URL.createObjectURL(new Blob(parts,{type:'application/zip'})),a=document.createElement('a');a.href=url;a.download='jellyfin-logs.zip';page.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);}status('downloaded');}
+  }catch(e){if(writer){try{await writer.abort();}catch{}}failure(e);}finally{clearTimeout(timer);busy=false;controller=null;render();}
+ }
+ listen(page,'click',event=>{const button=event.target.closest('button');if(!button||!page.contains(button)||button.disabled)return;
+  const action=button.id;if(button.dataset.latest){selected.clear();visible().filter(x=>available.has(x.id)).slice(0,Number(button.dataset.latest)).forEach(x=>selected.add(x.id));render();}
+  else if(action==='jlmAll'){visible().filter(x=>available.has(x.id)).forEach(x=>selected.add(x.id));render();}
+  else if(action==='jlmNone'){selected.clear();render();}
+  else if(action==='jlmReload')load();else if(action==='jlmCopy')runExport('text');else if(action==='jlmZip')runExport('zip');
+  else if(action==='jlmCancel')controller?.abort();else if(action==='jlmCloseText'){$('Text').value='';$('Manual').hidden=true;$('Copy').focus();}
+  else if(action==='jlmReset'){$('Search').value='';$('Type').value='all';$('From').value='';$('Until').value='';render();}
+ });
+ listen(page,'change',event=>{const target=event.target;if(target.dataset.file){if(target.checked)selected.add(target.dataset.file);else selected.delete(target.dataset.file);render();}
+  else if(target.id==='jlmLanguage'){language=target.value==='de'?'de':'en';try{localStorage.setItem('jlm.language',language);}catch{}translate();if(!busy)status(loaded?'ready':'loading');}
+  else if(['jlmType','jlmFrom','jlmUntil'].includes(target.id))render();});
+ listen($('Search'),'input',render);
+ listen(page,'pageshow',()=>{if(!loaded&&!busy)load();});
+ listen(page,'pagehide',()=>{controller?.abort();$('Text').value='';$('Manual').hidden=true;});
+ page.__jlm={dispose(){disposed=true;controller?.abort();listeners.forEach(fn=>fn());$('Text').value='';}};
+ try{language=localStorage.getItem('jlm.language')==='de'?'de':'en';}catch{}
+ $('Language').value=language;translate();load();
+})();
+</script>
+</div></body></html>

@@ -1,6 +1,14 @@
 # Vorbereitete gezielte Prüfungen
 
-Dies ist eine Testplanung mit kleinen künstlichen Fixtures, **keine ausführbare Testsuite**. Kein zusätzlicher Test-Runner, keine CI und kein angeblich bestandener Lauf. Bei Implementierung mit dem gewählten .NET-Testwerkzeug und temporären Verzeichnissen umsetzen.
+M1 besitzt 26 ausführbare xUnit-Fälle unter `Jellyfin.Plugin.LogManager.Tests`: `dotnet test -c Release`. Kleine synthetische Dateien werden in temporären Verzeichnissen erzeugt. Kein zusätzlicher UI-Test-Runner und keine CI. Die folgende Matrix umfasst außerdem vorbereitete M2/M3-Fälle, die ausdrücklich noch nicht implementiert sind.
+
+Laufzeit: `python scripts/verify-runtime.py start --server <eigene entpackte Jellyfin-10.11.11-Binaries>`, danach `api`, optional `deploy`, am Ende `stop`. Ein eigener Daten-/Konfigurationspfad, Loopback-Port 18983 und Basispfad `/jlm-lab` werden verwendet. Bestehende Serverdaten niemals als Argument übergeben. Alle Zugangsdaten, Originalantworten und Logs bleiben unter ignoriertem `.local/` bzw. `work/`.
+
+Browser: Playwright CLI, eigene Session und Browser-Konfiguration mit Hostauflösung `jlm.test → 127.0.0.1`. Das ermöglicht eine tatsächlich unsichere HTTP-Origin statt des vom Browser besonders behandelten localhost. Nach nativem Login `scripts/verify-ui.js` ausführen. `verify-streaming.py` erzeugt eigene 128-/16-MiB-Testdateien; danach prüft `verify-ui-limits.js` Limits und echten Abbruch eines gedrosselten Downloads. Große Fixtures vor erneutem Haupt-UI-Szenario gezielt entfernen. `catalog` installiert aus dem öffentlichen Manifest und startet ausschließlich die eigene Instanz neu.
+
+Vor der öffentlichen Katalogprüfung die manuell vorinstallierte eigene Plugin-Kopie aus der gestoppten Testinstanz in deren privates Backup verschieben; eine frische Installation ohne bereits geladenes Plugin nachweisen. Keine Produktivdaten und kein produktiver Neustart.
+
+Diagnostic Sessions, zeilenbezogene Zeitfenster und Anonymisierung bleiben spätere Prüffälle. M1 prüft vollständigen bytegleichen Rohdateiexport, einschließlich mehrzeiliger Meldungen und aller Level, und Metadaten-Zeitfilter im echten UI.
 
 | Fall | Vorbereitung | Erwartung |
 |---|---|---|

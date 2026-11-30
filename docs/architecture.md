@@ -1,6 +1,6 @@
 # Architektur – Jellyfin Log Manager
 
-Stand: 30.11.2026. **Entwurf, keine implementierte oder laufzeitverifizierte Funktion.** Ziel: Server und Web 10.11.11, Assembly `Jellyfin.Plugin.LogManager`, erste Version `0.1.0.0`. Eigenständiges Plugin ohne ATC-Abhängigkeit. Quellen und geprüfte Revisionen: [Recherche](research.md).
+Stand: 30.11.2026. M1 ist implementiert; [Umsetzungs- und Prüfnachweis](m1.md) beschreibt den tatsächlichen Stand. Die Abschnitte zu Diagnostic Sessions und Anonymisierung bleiben Entwürfe für M2/M3. Ziel: Server und Web 10.11.11, Assembly `Jellyfin.Plugin.LogManager`, Version `0.1.0.0`. Eigenständiges Plugin ohne ATC-Abhängigkeit. Quellen und geprüfte Revisionen: [Recherche](research.md).
 
 ## 1. Entscheidung zur Dashboard-Integration
 
@@ -29,7 +29,7 @@ Kein eigener Logging-Provider, kein neuer Log-Level, keine Änderung von `loggin
 
 Die Oberfläche kann diese APIs für die native Übersicht und einzelne Downloads verwenden. Sichere Mehrdatei-Snapshots benötigen zusätzlich einen eigenen Katalog mit derselben erlaubten Dateimenge. Dieser verwendet `IApplicationPaths.LogDirectoryPath` und die öffentlichen Dateisystem-Abstraktionen direkt, ohne HTTP-Aufrufe an den eigenen Server. Dateinamen sind keine zuverlässige Dateiversion und keine Playback-Zuordnung.
 
-Vorgesehene eigene Routen unter `/LogManager` (noch nicht implementiert):
+Eigene Routen unter `/LogManager`:
 
 - `GET /Files`: Katalog mit temporären Dateireferenzen, Größe, Typ-Hinweis und Änderungszeit.
 - `POST /Exports`: explizite Dateireferenzen, Exportmodus und Optionen; authentifizierte gestreamte Antwort, keine frei wählbaren Pfade.
@@ -93,6 +93,6 @@ Bekannte Authentifizierungsfelder werden vollständig maskiert. URLs, Pfade, Nut
 
 Streaming-Decoder muss über Puffergrenzen hinweg korrekt arbeiten. Außergewöhnlich große Einträge brauchen eine begrenzte private Zwischenablage auf Disk oder einen klaren Fehler. Parser-/Encodingfehler dürfen im Anonymisierungsmodus niemals still auf Rohdaten zurückfallen: Export abbrechen oder Teilfehler ausweisen; Rohdaten nur durch eine neue ausdrückliche Auswahl. Zeilen und Level bleiben erhalten, keine inhaltliche Relevanzfilterung.
 
-## 10. Offene Nachweise
+## 10. Nachweise und Grenzen
 
-Vor MVP-Freigabe: authentifizierter ZIP-Transport in Zielbrowsern einschließlich HTTP und Größenlimits, Dateiaustausch/Rotation unter Windows und Linux, tatsächlich begrenzter Speicherverbrauch, sichere native Menü-/Lifecycle-Integration. Diagnostic-Session-Abdeckung und Anonymisierung bleiben später eigenständige Prüftore. Andere Jellyfin-Versionen als 10.11.11 sind derzeit keine zugesagte Unterstützung.
+M1-Nachweise unter Windows: authentifizierter ZIP-Transport, echter HTTP-Clipboard-/Download-Fallback, Grenzen/Abbruch, native Menü-/Lifecycle-Integration, Dateiaustausch/Rotation und gestreamter 128-MiB-Export. Der Linux-Handle-Adapter ist gezielt unter musl mit statx, Identitätswechsel, Symlink-Abweisung, Rotation, Append und Truncate geprüft; ein vollständiger Linux-Jellyfin-Laufzeitnachweis steht aus. Details: [m1.md](m1.md). Diagnostic-Session-Abdeckung und Anonymisierung bleiben spätere Prüftore. Andere Jellyfin-Versionen als 10.11.11 sind keine zugesagte Unterstützung.
