@@ -1,0 +1,6 @@
+Synthetic FFmpeg fixture, not actual encoder output
+Job alpha began before the requested diagnostic window
+Input #0: synthetic media
+Output #0: synthetic output
+Progress continues during the diagnostic window
+This entire file must be exported, including the header above

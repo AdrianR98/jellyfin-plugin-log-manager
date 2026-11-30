@@ -1,0 +1,13 @@
+{
+  "name": "Jellyfin Log Manager",
+  "repository": "jellyfin-plugin-log-manager",
+  "assemblyName": "Jellyfin.Plugin.LogManager",
+  "initialVersion": "0.1.0.0",
+  "targetServerVersion": "10.11.11",
+  "targetWebVersion": "10.11.11",
+  "plannedTargetFramework": "net9.0",
+  "status": "architecture-only",
+  "license": "GPL-3.0-only",
+  "defaultLanguage": "en",
+  "languages": ["en", "de"]
+}
