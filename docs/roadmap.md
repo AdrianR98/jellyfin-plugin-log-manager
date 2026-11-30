@@ -1,6 +1,6 @@
 # Entwicklungsroadmap
 
-Stand: 30.11.2026. M1 implementiert und für Version 0.1.0.0 geprüft. Reihenfolge bewusst einfach; keine separaten Release-Kanäle und keine CI-Einführung. [Nachweise](m1.md).
+Stand: 30.11.2026. M1 als reguläre Version 0.1.0.0 veröffentlicht; native öffentliche Kataloginstallation und aktives Plugin nach Neustart nachgewiesen. Reihenfolge bewusst einfach; keine separaten Release-Kanäle und keine CI-Einführung. [Nachweise](m1.md).
 
 ## M0 – Projekt und Architektur (abgeschlossen)
 
@@ -10,7 +10,7 @@ Ergebnis sind Dokumente und Fixtures. Keine Produktionslogs importiert, keine Ru
 
 ## M1 – MVP, Version 0.1.0.0 (implementiert)
 
-Eigene GUID: `6577b3b3-0a8d-42c0-88c5-e38ae3b23974`. 26 automatisierte Fälle bestanden; native Windows-Laufzeitprüfung mit EN/DE, echtem HTTP-Clipboard-/ZIP-Fallback, hell/dunkel, 390-px-Layout, Fehlerbehandlung und Abbruch erfolgreich. Das bestehende Formatbeispiel für Diagnostic Sessions ist weiterhin ein Zukunftsentwurf; echte M1-Exporte enthalten nur Rohdatei-Momentaufnahmen. Öffentliche Kataloginstallation wird im abschließenden Nachweis protokolliert.
+Eigene GUID: `6577b3b3-0a8d-42c0-88c5-e38ae3b23974`. 26 automatisierte Fälle bestanden; native Windows-Laufzeitprüfung mit EN/DE, echtem HTTP-Clipboard-/ZIP-Fallback, hell/dunkel, 390-px-Layout, Fehlerbehandlung und Abbruch erfolgreich. Linux-Dateiadapter gezielt geprüft. Das bestehende Formatbeispiel für Diagnostic Sessions ist weiterhin ein Zukunftsentwurf; echte M1-Exporte enthalten nur Rohdatei-Momentaufnahmen. Öffentliche Kataloginstallation einschließlich Neustart, aktivem Plugin und identischer Release-DLL erfolgreich.
 
 1. Kleine Plugin-Struktur mit eigener dauerhafter GUID, `Jellyfin.Plugin.LogManager`, net9.0, Jellyfin 10.11.11. Native Menüseite, eingebettete Ressourcen, EN/DE.
 2. Früh die schwierigen Grenzen prüfen: native Admin-Autorisierung, sicherer Dateikatalog, authentifizierter Streaming-Download/Browser-Fallback und feste Speicherlimits. Bei fehlendem Schutz keinen öffentlichen Export freigeben.
