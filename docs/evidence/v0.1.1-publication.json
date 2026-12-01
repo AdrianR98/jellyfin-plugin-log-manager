@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-01",
+  "release": "https://github.com/AdrianR98/jellyfin-plugin-log-manager/releases/tag/v0.1.1",
+  "releaseCommit": "48e263f151a20b3a811f059db8c6718a312a7d56",
+  "manifestCommit": "c6f6aadef9c04fc6178fec7146b1f9a0a120571f",
+  "publishedAt": "2026-12-01T11:49:41Z",
+  "manifest": "https://raw.githubusercontent.com/AdrianR98/jellyfin-plugin-log-manager/main/manifest.json",
+  "publicUnauthenticatedReleaseAssetsAndSidecarsVerified": true,
+  "publicManifestAndImageVerified": true,
+  "previousCatalogVersionsPreserved": true,
+  "packages": [
+    {
+      "name": "Jellyfin.Plugin.LogManager-0.1.1-jellyfin-10.11.11.zip",
+      "version": "0.1.1.0",
+      "framework": "net9.0",
+      "abi": "10.11.11.0",
+      "sha256": "337668bc45f3104921cbf92b9dc5e8353b0994785182e4bde15e4ec91ae30c80",
+      "md5": "b3651c6ff1c6561b31f6d97b762123a9",
+      "dllSHA256": "255b19a2414ed759a84127099160230ff2e340abefc688b973fe25f9a1542626"
+    },
+    {
+      "name": "Jellyfin.Plugin.LogManager-0.1.1-jellyfin-12.4.0.zip",
+      "version": "0.1.1.1",
+      "framework": "net10.0",
+      "abi": "12.4.0.0",
+      "sha256": "312f2b3160aad0c5713f7f51f3253345764432a2e0f95cddd2996621833b4615",
+      "md5": "e614352a3a300b8dd8965cb74c498db6",
+      "dllSHA256": "b77349630fb8c9afebb473d361f508fb7482d05fa133f39afb6fbb03780231a2"
+    }
+  ],
+  "nativeCatalog": [
+    {
+      "plugin": "Log Manager",
+      "server": "10.11.11",
+      "selectedVersion": "0.1.1.0",
+      "net10BuildVisible": false,
+      "publicRepositoryUrl": "https://raw.githubusercontent.com/AdrianR98/jellyfin-plugin-log-manager/main/manifest.json",
+      "nativeImageUrlPresent": true
+    },
+    {
+      "plugin": "Log Manager",
+      "server": "12.4.0",
+      "selectedVersion": "0.1.1.1",
+      "net10BuildVisible": true,
+      "publicRepositoryUrl": "https://raw.githubusercontent.com/AdrianR98/jellyfin-plugin-log-manager/main/manifest.json",
+      "nativeImageUrlPresent": true
+    }
+  ],
+  "isolatedStartupNote": "First 12.4 catalog request encountered a native startup meta.json sharing violation; repeated after startup settled and passed. No plugin/source modification.",
+  "isolatedInstancesStopped": true,
+  "noBuildOrRepackaging": true,
+  "productionServerAndBackupUntouched": true,
+  "hardwareAcceptance": "All twelve checks confirmed by the user for the specified 12.4 setup; combined text export also used. Timestamp Preservation remains experimental."
+}

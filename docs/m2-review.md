@@ -28,6 +28,6 @@ Directory: `work/m2-review-final/`. Existing older packages were not overwritten
 | 0.1.1.0 / net9.0 | `Jellyfin.Plugin.LogManager-0.1.1-jellyfin-10.11.11.zip` | `337668bc45f3104921cbf92b9dc5e8353b0994785182e4bde15e4ec91ae30c80` | `b3651c6ff1c6561b31f6d97b762123a9` |
 | 0.1.1.1 / net10.0 | `Jellyfin.Plugin.LogManager-0.1.1-jellyfin-12.4.0.zip` | `312f2b3160aad0c5713f7f51f3253345764432a2e0f95cddd2996621833b4615` | `e614352a3a300b8dd8965cb74c498db6` |
 
-[Sanitized verification and DLL hashes](evidence/m2-review-verification.json). [Inactive manifest proposal](evidence/m2-manifest-proposal.json) now uses the new MD5 values; older entries retained. Future asset URLs are not asserted publicly reachable.
+[Sanitized verification and DLL hashes](evidence/m2-review-verification.json). [Inactive manifest proposal](evidence/m2-manifest-proposal.json) now uses the new MD5 values; older entries retained. At that historical review stage future asset URLs were not asserted publicly reachable; current public verification is recorded in the release notes.
 
 At the review stage there was no release, tag, main merge or public catalog activation. No productive service/data/configuration changes. No fundamental blocker remains. Hardware acceptance was subsequently confirmed by the user in the scoped setup; see the publication notes above.
