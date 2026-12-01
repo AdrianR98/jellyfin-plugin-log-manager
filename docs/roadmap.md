@@ -20,9 +20,9 @@ Eigene GUID: `6577b3b3-0a8d-42c0-88c5-e38ae3b23974`. 26 automatisierte Fälle be
 
 Abnahme: Nicht-Admins zuverlässig abgewiesen; Traversal/Rotation abgesichert; Kopieren/ZIP funktioniert mit definierten Grenzen; Originaldateien bytegleich; UI zeigt Teilfehler und Größenlimits. Erst dann erstes Installationspaket/Manifest/Release. Eine Versionsfolge `0.1.0.0`, Tag `v0.1.0`, keine Stable-/Preview-/RC-Aufteilung.
 
-## M2 – Dual-Platform und UI (0.1.1, unveröffentlicht)
+## M2 – Dual-Platform und UI (v0.1.1 veröffentlicht)
 
-Gemeinsame Builds für Jellyfin 10.11.11 und 12.4.0, automatische Metadatenaktualisierung und Auswahlpflege, Schnellauswahl, Einzeldateiaktionen, kompakte Oberfläche und natives Plugin-Bild. 28 Tests je Zielplattform und gezielte native/UI-Prüfung abgeschlossen. [M2-Nachweise](m2.0.md). Keine Veröffentlichung oder Änderung an main; kumulativer Review folgt.
+Gemeinsame Builds für Jellyfin 10.11.11 und 12.4.0, automatische Metadatenaktualisierung und Auswahlpflege, Schnellauswahl, Einzeldateiaktionen, kompakte Oberfläche und natives Plugin-Bild. 28 Tests je Zielplattform und gezielte native/UI-Prüfung abgeschlossen. [M2-Nachweise](m2.0.md). Kumulativer Review und nutzerbestätigte produktive Abnahme vom 01.12.2026 abgeschlossen; regulär als v0.1.1 mit beiden Zielpaketen veröffentlicht. [Release](releases/v0.1.1.md).
 
 ## Später – Diagnostic Sessions
 

@@ -1,12 +1,15 @@
 # Changelog
 
-## 0.1.1 — unpublished dual-platform candidate, 2026-12-01
+## 0.1.1 — 2026-12-01
 
 - Share source/tests between 10.11.11/net9 (0.1.1.0) and 12.4.0/net10 (0.1.1.1); keep GUID/catalog and native admin/file/export safety.
 - Use regular native token headers, versioned dashboard routes and target-specific export manifest versions.
 - Add single-flight metadata auto-refresh, visibility/lifecycle cleanup, stale-response rejection, retained keyed selections and live/inventory status.
 - Add local-calendar Today/Yesterday, per-file copy/one-file ZIP, scoped menus and sticky export toolbar; remove permanent explanatory UI clutter.
-- Native plugin icon, paired local packages and inactive manifest proposal. 28 tests passed per target, focused native API and UI checks; no publication or main merge.
+- Native plugin icon and paired public release packages in one catalog. 28 tests passed per target, focused native API and UI checks; approved packages published without rebuilding.
+
+- Review corrections harden export cleanup and package identity checks, retain export status across refresh/language changes, show removed-reference warnings and explicitly label single-file ZIP actions.
+- User confirmed live refresh, selection retention and ZIP export on the Jellyfin-12 production setup; combined text export was also used. See docs/releases/v0.1.1.md.
 
 ## 0.1.0.0 — 2026-11-30
 
