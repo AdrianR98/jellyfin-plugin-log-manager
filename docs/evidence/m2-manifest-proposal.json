@@ -11,7 +11,7 @@
         "version": "0.1.1.1",
         "targetAbi": "12.4.0.0",
         "sourceUrl": "https://github.com/AdrianR98/jellyfin-plugin-log-manager/releases/download/v0.1.1/Jellyfin.Plugin.LogManager-0.1.1-jellyfin-12.4.0.zip",
-        "checksum": "31dc24ba7d7f0e95e2f0b2cc99aae0fb",
+        "checksum": "e614352a3a300b8dd8965cb74c498db6",
         "timestamp": "2026-12-01T00:00:00Z",
         "changelog": "Unpublished 0.1.1 dual-platform candidate: native icon, metadata auto-refresh, quick and individual selection."
       },
@@ -19,7 +19,7 @@
         "version": "0.1.1.0",
         "targetAbi": "10.11.11.0",
         "sourceUrl": "https://github.com/AdrianR98/jellyfin-plugin-log-manager/releases/download/v0.1.1/Jellyfin.Plugin.LogManager-0.1.1-jellyfin-10.11.11.zip",
-        "checksum": "acab082c5cb8a1fd5908b4739d289984",
+        "checksum": "b3651c6ff1c6561b31f6d97b762123a9",
         "timestamp": "2026-12-01T00:00:00Z",
         "changelog": "Unpublished 0.1.1 dual-platform candidate: native icon, metadata auto-refresh, quick and individual selection."
       },

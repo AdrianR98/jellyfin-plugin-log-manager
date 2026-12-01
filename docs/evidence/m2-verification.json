@@ -1,6 +1,6 @@
 {
   "date": "2026-12-01",
-  "baseline": "v0.1.0 / a51fda077316e449e52505a58696c5bb7a253a19",
+  "baseline": "v0.1.0 / 4d833bf9e93e898ed52964aa13f191f93cf85eed",
   "automatedTests": {
     "jellyfin10.11.11": {
       "passed": 28,
