@@ -8,6 +8,22 @@
     "owner": "AdrianR98",
     "versions": [
       {
+        "version": "0.1.1.1",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/AdrianR98/jellyfin-plugin-log-manager/releases/download/v0.1.1/Jellyfin.Plugin.LogManager-0.1.1-jellyfin-12.4.0.zip",
+        "checksum": "e614352a3a300b8dd8965cb74c498db6",
+        "timestamp": "2026-12-01T11:49:41Z",
+        "changelog": "Dual-platform support, metadata auto-refresh, retained selections, Today/Yesterday and per-file ZIP; reviewed cleanup/status/package safety. User-confirmed live refresh and exports."
+      },
+      {
+        "version": "0.1.1.0",
+        "targetAbi": "10.11.11.0",
+        "sourceUrl": "https://github.com/AdrianR98/jellyfin-plugin-log-manager/releases/download/v0.1.1/Jellyfin.Plugin.LogManager-0.1.1-jellyfin-10.11.11.zip",
+        "checksum": "b3651c6ff1c6561b31f6d97b762123a9",
+        "timestamp": "2026-12-01T11:49:41Z",
+        "changelog": "Dual-platform support, metadata auto-refresh, retained selections, Today/Yesterday and per-file ZIP; reviewed cleanup/status/package safety. User-confirmed live refresh and exports."
+      },
+      {
         "version": "0.1.0.0",
         "changelog": "Initial release: native EN/DE dashboard; checkbox selection, latest 5/10/20, filename/type/modification-time filters, sizes, combined copy with HTTP fallback, bounded ZIP export and per-file completeness manifest. Administrator authorization and handle-validated access. No Diagnostic Sessions or anonymization yet.",
         "targetAbi": "10.11.11.0",
@@ -15,6 +31,7 @@
         "checksum": "c9e2f7c1308d34cbc9784d1e5ca2977d",
         "timestamp": "2026-11-30T12:47:50Z"
       }
-    ]
+    ],
+    "imageUrl": "https://raw.githubusercontent.com/AdrianR98/jellyfin-plugin-log-manager/main/assets/log-manager.png"
   }
 ]
