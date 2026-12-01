@@ -23,4 +23,3 @@ Files are read to the length captured at opening, with fixed buffers. Active app
 ## Uninstall
 
 Uninstall **Jellyfin Log Manager** through Dashboard → Plugins and restart Jellyfin. Only this plugin's package/configuration belongs to it; it never changes the web installation or original logs. No Diagnostic Session database or export spool is created. Downloaded copies belong to the administrator and remain where saved.
-

@@ -1,13 +1,8 @@
 {
-  "date": "2026-12-01",
   "release": "https://github.com/AdrianR98/jellyfin-plugin-log-manager/releases/tag/v0.1.1",
   "releaseCommit": "48e263f151a20b3a811f059db8c6718a312a7d56",
-  "manifestCommit": "c6f6aadef9c04fc6178fec7146b1f9a0a120571f",
   "publishedAt": "2026-12-01T11:49:41Z",
   "manifest": "https://raw.githubusercontent.com/AdrianR98/jellyfin-plugin-log-manager/main/manifest.json",
-  "publicUnauthenticatedReleaseAssetsAndSidecarsVerified": true,
-  "publicManifestAndImageVerified": true,
-  "previousCatalogVersionsPreserved": true,
   "packages": [
     {
       "name": "Jellyfin.Plugin.LogManager-0.1.1-jellyfin-10.11.11.zip",
@@ -45,10 +40,5 @@
       "publicRepositoryUrl": "https://raw.githubusercontent.com/AdrianR98/jellyfin-plugin-log-manager/main/manifest.json",
       "nativeImageUrlPresent": true
     }
-  ],
-  "isolatedStartupNote": "First 12.4 catalog request encountered a native startup meta.json sharing violation; repeated after startup settled and passed. No plugin/source modification.",
-  "isolatedInstancesStopped": true,
-  "noBuildOrRepackaging": true,
-  "productionServerAndBackupUntouched": true,
-  "hardwareAcceptance": "All twelve checks confirmed by the user for the specified 12.4 setup; combined text export also used. Timestamp Preservation remains experimental."
+  ]
 }

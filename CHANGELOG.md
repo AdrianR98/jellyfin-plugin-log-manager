@@ -1,5 +1,9 @@
 # Changelog
 
+## Maintenance
+
+- Consolidate current documentation, remove obsolete reports/screenshots and retired development helpers, and retain timestamp reproduction tools where relevant. No runtime, package, manifest or version change.
+
 ## 0.1.1 — 2026-12-01
 
 - Share source/tests between 10.11.11/net9 (0.1.1.0) and 12.4.0/net10 (0.1.1.1); keep GUID/catalog and native admin/file/export safety.
@@ -9,7 +13,7 @@
 - Native plugin icon and paired public release packages in one catalog. 28 tests passed per target, focused native API and UI checks; approved packages published without rebuilding.
 
 - Review corrections harden export cleanup and package identity checks, retain export status across refresh/language changes, show removed-reference warnings and explicitly label single-file ZIP actions.
-- User confirmed live refresh, selection retention and ZIP export on the Jellyfin-12 production setup; combined text export was also used. See docs/releases/v0.1.1.md.
+- User confirmed live refresh, selection retention and ZIP export on the Jellyfin-12 production setup; combined text export was also used. See docs/compatibility.md.
 
 ## 0.1.0.0 — 2026-11-30
 

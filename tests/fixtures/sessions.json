@@ -1,9 +1,0 @@
-{
-  "synthetic": true,
-  "window": {"fromUtc": "2026-11-30T12:00:05Z", "toUtc": "2026-11-30T12:00:10Z"},
-  "sessions": [
-    {"reference": "alpha", "startUtc": "2026-11-30T11:55:00Z", "stopUtc": "2026-11-30T12:03:00Z", "ffmpegCompletedBeforeWindow": true},
-    {"reference": "beta", "startUtc": "2026-11-30T12:00:08Z", "stopUtc": null, "ffmpegCompletedBeforeWindow": false}
-  ],
-  "expected": {"keepAllLevels": true, "keepWholeExceptions": true, "keepFullFfmpegFile": true, "ambiguousFilesMustBeVisible": true}
-}

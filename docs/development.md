@@ -20,7 +20,7 @@ Supply an existing local SDK 10.0.404. Replace the example path with its directo
 python scripts/package-target.py --platform 12 --output ./work/packages12
 ```
 
-The source/tests are shared, with separate target lock/intermediate/output paths. Build without `-Test` when tests are not required. The published corrected source passed 28 tests per target; see [review evidence](m2-review.md). No build or test campaign was repeated for documentation cleanup.
+The source/tests are shared, with separate target lock/intermediate/output paths. Build without `-Test` when tests are not required. The published corrected source passed 28 tests per target; see [review evidence](compatibility.md). No build or test campaign was repeated for documentation cleanup.
 
 ## Packaging
 
@@ -28,8 +28,9 @@ Each ZIP contains the plugin DLL (embedded dashboard), `LICENSE`, `THIRD-PARTY-N
 
 The packager checks the actual assembly name, version and framework without loading the candidate code; missing/stale DLLs, foreign DLLs and existing ZIPs are rejected. It writes SHA256/MD5 sidecars and a target checksum report, **without modifying the public manifest**. MD5 is the native catalog checksum. Approved published ZIPs must not be rebuilt or replaced for documentation work.
 
-`scripts/package.py` and the M1 runtime/UI scripts are historical. The former can update the manifest and must not be used as the current dual-platform packager. `verify-ui.js` expects the removed Reload control. Current focused CLI scenarios and their fixture assumptions are documented in [M2 verification](m2.0.md), [review corrections](m2-review.md) and [tests](../tests/README.md); they are not production procedures.
 
-## Architecture and evidence
+## Maintenance
 
-[Architecture](architecture.md) retains the M1 design and future Diagnostic Session/anonymization proposals. [M2 integration](m2.0.md) and [review corrections](m2-review.md) describe the released dual-platform implementation. Windows native checks cover 10.11.11 and 12.4.0; Linux adapter tests are not full Linux server/browser acceptance. No CI or new browser-test framework is required.
+Keep tests focused on changed contracts and use isolated synthetic data. Shared test suites remain in `tests/`; current platform and runtime limits are in [compatibility](compatibility.md). No build/test campaign was run for this cleanup.
+
+Future pull requests use squash merges. Existing release tags/history must not be rewritten.
