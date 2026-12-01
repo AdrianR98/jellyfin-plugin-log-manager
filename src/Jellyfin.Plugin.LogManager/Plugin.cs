@@ -19,7 +19,7 @@ public sealed class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
     public override string Description => "Administrator-only selection, combined copy and streaming ZIP export of Jellyfin and FFmpeg logs.";
     public IEnumerable<PluginPageInfo> GetPages() => [new()
     {
-        Name = "logmanager_0_1_0_0", DisplayName = "Jellyfin Log Manager", EnableInMainMenu = true,
+        Name = "logmanager_" + Version.ToString().Replace('.', '_'), DisplayName = "Jellyfin Log Manager", EnableInMainMenu = true,
         MenuSection = "server", MenuIcon = "description",
         EmbeddedResourcePath = "Jellyfin.Plugin.LogManager.Web.configPage.html"
     }];

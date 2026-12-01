@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1 — unpublished dual-platform candidate, 2026-12-01
+
+- Share source/tests between 10.11.11/net9 (0.1.1.0) and 12.4.0/net10 (0.1.1.1); keep GUID/catalog and native admin/file/export safety.
+- Use regular native token headers, versioned dashboard routes and target-specific export manifest versions.
+- Add single-flight metadata auto-refresh, visibility/lifecycle cleanup, stale-response rejection, retained keyed selections and live/inventory status.
+- Add local-calendar Today/Yesterday, per-file copy/one-file ZIP, scoped menus and sticky export toolbar; remove permanent explanatory UI clutter.
+- Native plugin icon, paired local packages and inactive manifest proposal. 28 tests passed per target, focused native API and UI checks; no publication or main merge.
+
 ## 0.1.0.0 — 2026-11-30
 
 - First installable release for Jellyfin Server/Web 10.11.11; independent GUID `6577b3b3-0a8d-42c0-88c5-e38ae3b23974`.

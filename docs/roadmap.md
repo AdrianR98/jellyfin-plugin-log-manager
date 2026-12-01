@@ -20,13 +20,17 @@ Eigene GUID: `6577b3b3-0a8d-42c0-88c5-e38ae3b23974`. 26 automatisierte Fälle be
 
 Abnahme: Nicht-Admins zuverlässig abgewiesen; Traversal/Rotation abgesichert; Kopieren/ZIP funktioniert mit definierten Grenzen; Originaldateien bytegleich; UI zeigt Teilfehler und Größenlimits. Erst dann erstes Installationspaket/Manifest/Release. Eine Versionsfolge `0.1.0.0`, Tag `v0.1.0`, keine Stable-/Preview-/RC-Aufteilung.
 
-## M2 – Diagnostic Sessions
+## M2 – Dual-Platform und UI (0.1.1, unveröffentlicht)
+
+Gemeinsame Builds für Jellyfin 10.11.11 und 12.4.0, automatische Metadatenaktualisierung und Auswahlpflege, Schnellauswahl, Einzeldateiaktionen, kompakte Oberfläche und natives Plugin-Bild. 28 Tests je Zielplattform und gezielte native/UI-Prüfung abgeschlossen. [M2-Nachweise](m2.0.md). Keine Veröffentlichung oder Änderung an main; kumulativer Review folgt.
+
+## Später – Diagnostic Sessions
 
 Zuerst Zeitfenster und Vor-/Nachlauf, Inventare, Neustart-/Rotationszustände sowie vollständige FFmpeg-Momentaufnahmen implementieren. Dann optional struktureller Zeitfensterexport von Serverlogs mit mehrzeiligen Einträgen. Vollständiger Rohdatenexport bleibt erhalten.
 
 Abnahme: Die vorbereiteten Rotations-, Parallelitäts-, Zeit- und Exception-Fälle sind nachvollziehbar; fehlende oder mehrdeutige Abdeckung wird ehrlich ausgewiesen. Keine garantierte Session-Zuordnung aus Dateinamen. Eigene Session-Metadaten und optionale temporäre Dateien erhalten begrenzte Aufbewahrung; fremde Logs werden nie bereinigt.
 
-## M3 – Optionale Anonymisierung
+## Danach – Optionale Anonymisierung
 
 Ein gemeinsamer Alias-Kontext pro Export, strukturierte Maskierung von Geheimnissen, überprüfte Puffergrenzen, Dateinamen/Manifest einbeziehen. Fehler führen nicht zu heimlichem Rohdatenexport. Grenzen der Freitext-Erkennung sichtbar erläutern.
 

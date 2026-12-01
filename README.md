@@ -2,6 +2,8 @@
 
 Select, filter, copy and export complete Jellyfin server and FFmpeg log files from a native administrator dashboard. **Version 0.1.0.0 targets Jellyfin Server and Web 10.11.11.** This plugin is independent of Audio Transcoding Control.
 
+**Unpublished 0.1.1 candidate:** shared code for Jellyfin 10.11.11/net9 (0.1.1.0) and 12.4.0/net10 (0.1.1.1), automatic metadata refresh, Today/Yesterday, per-file actions, sticky export controls and native plugin icon. See [M2 verification, screenshots and package hashes](docs/m2.0.md). The public catalog still serves v0.1.0; no candidate URLs are activated.
+
 ## Install
 
 1. Open Jellyfin **Dashboard → Plugins → Repositories → Add**.
@@ -12,6 +14,10 @@ Select, filter, copy and export complete Jellyfin server and FFmpeg log files fr
 [Release and ZIP](https://github.com/AdrianR98/jellyfin-plugin-log-manager/releases/tag/v0.1.0) · [Catalog manifest](https://raw.githubusercontent.com/AdrianR98/jellyfin-plugin-log-manager/main/manifest.json)
 
 ## Features
+
+On the 0.1.1 development branch, the list loads on entry/reentry and refreshes every five seconds after completion while the page is active/visible, without overlapping requests. It retains filters, remaining selections and keyed rows; newly added files stay unselected and removed files are deselected. Live status reports refresh failures and last successful update. Inventory and filtered/selected totals remain distinct. Exports keep the selection/filter snapshot captured before asynchronous work.
+
+Today/Yesterday use local calendar boundaries, including DST. Per-file Copy and Download leave bulk selection unchanged; Download creates a one-file ZIP with the integrity manifest through the existing safe endpoint. Limit warnings are situational; all existing server/browser limits still apply. Raw exports can contain secrets and must be reviewed before sharing.
 
 - Checkboxes, select all filtered files, clear selection, latest 5/10/20.
 - Filename search, filename-based log type hints and local date/time filters using **file modification time**, not individual log-line timestamps.

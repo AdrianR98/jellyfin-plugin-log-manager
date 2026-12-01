@@ -44,7 +44,7 @@ public sealed class ExportSource
 public sealed class ExportManifest
 {
     public int SchemaVersion { get; set; } = 1;
-    public string PluginVersion { get; set; } = "0.1.0.0";
+    public string PluginVersion { get; set; } = typeof(Plugin).Assembly.GetName().Version!.ToString();
     public string ExportReference { get; set; } = Guid.NewGuid().ToString("N");
     public DateTime CreatedUtc { get; set; } = DateTime.UtcNow;
     public string Mode { get; set; } = "raw-files";

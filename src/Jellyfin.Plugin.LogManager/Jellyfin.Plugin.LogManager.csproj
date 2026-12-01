@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
-    <PackageReference Include="Jellyfin.Controller" Version="[10.11.11]" ExcludeAssets="runtime" />
-    <PackageReference Include="Jellyfin.Model" Version="[10.11.11]" ExcludeAssets="runtime" />
+    <PackageReference Include="Jellyfin.Controller" Version="[$(JellyfinVersion)]" ExcludeAssets="runtime" />
+    <PackageReference Include="Jellyfin.Model" Version="[$(JellyfinVersion)]" ExcludeAssets="runtime" />
     <EmbeddedResource Include="Web/configPage.html" />
     <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
       <_Parameter1>Jellyfin.Plugin.LogManager.Tests</_Parameter1>
