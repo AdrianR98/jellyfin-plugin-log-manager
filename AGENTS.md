@@ -1,16 +1,12 @@
 # Project boundaries
 
-- Current published release: v0.1.1; approved dual-platform ZIPs unchanged. See docs/releases/v0.1.1.md for user-confirmed acceptance and compatibility limits. Earlier milestone restrictions below are historical and do not override the explicit publication authorization.
-
-- M2 candidate: feature/m2-jellyfin12, version 0.1.1.0 on Jellyfin 10.11.11/net9 and 0.1.1.1 on 12.4.0/net10. Read docs/m2.0.md. Reuse SDK/server files from ATC read-only; never change ATC. No release, tag, public catalog update or main merge authorized in M2.
-- Build with scripts/build-target.ps1 -JellyfinPlatform 10/12 -Test; package with scripts/package-target.py --platform 10/12. Root manifest stays published 0.1.0; M2 proposal is documentation only. Keep list refresh and export controllers separate and preserve export-start selection snapshots.
-
-- This repository is independent of Audio Transcoding Control.
-- M1 is implemented. Diagnostic Sessions and anonymization remain outside the current implementation scope.
-- Target Jellyfin Server/Web 10.11.11. Do not imply support for newer versions without verification.
-- Logs are read-only. Do not delete originals, change logging settings, revoke credentials or alter playback.
-- Every data/export/session endpoint must enforce native administrator authorization.
-- Do not commit real logs, credentials, authenticated URLs, personal identifiers or machine-specific paths.
-- Use small synthetic fixtures and focused tests. No CI or large new test infrastructure by default.
-- Keep one version sequence. No separate Stable/Preview/RC channels.
-- Never modify or restart the productive server as part of development verification.
+- Published baseline: v0.1.1, shared source for Jellyfin Server/Web 10.11.11/net9 (0.1.1.0) and 12.4.0/net10 (0.1.1.1). Existing GUID and one catalog/version sequence. Read docs/README.md, docs/development.md and docs/releases/v0.1.1.md. Previous milestone restrictions are historical.
+- This repository is independent of Audio Transcoding Control. Reusing an existing SDK/server from its ignored local environment is read-only; never change ATC as part of Log Manager work.
+- Logs are read-only. Do not delete originals, change logging settings, revoke credentials or alter playback. Diagnostic Sessions, anonymization, live tail/viewer and automatic deletion are not implemented.
+- Every data/export endpoint must enforce native administrator authorization and authenticated owner isolation. Preserve opaque bounded references, safe handle/path validation, snapshot/streaming semantics, ZIP integrity manifest and server/browser limits.
+- Keep list refresh and export controllers separate, single-flight lifecycle handling and export-start selection/filter snapshots. Do not silently reselect expired IDs or match replacements by filename. Preserve cancellation cleanup and status ownership.
+- Do not commit real logs, credentials, authenticated URLs, personal identifiers or machine-specific paths. Use small synthetic fixtures; keep private laboratory data and artifacts ignored under .local/ or work/.
+- Use scripts/build-target.ps1 -JellyfinPlatform 10/12 -Test and scripts/package-target.py --platform 10/12 as documented in docs/development.md. Both target builds use common tests (28 passed per platform for this release). Historical M1 scripts are not current UI procedures.
+- Windows native runtime is verified on both pinned versions. Linux adapter tests are narrower than a full Linux server/browser runtime; do not overstate OS/version coverage. Other systems fail closed.
+- No broad test campaigns, CI or new test infrastructure by default. Never modify/restart a productive server without explicit authorization. Validate owned process paths/arguments and stop isolated instances after work.
+- No release, tag, catalog update, approved artifact replacement or changes to another project unless explicitly authorized by the current task. Documentation-only work must leave functional source, binaries, versions and manifest.json unchanged. Keep one version sequence; no separate public release channels.

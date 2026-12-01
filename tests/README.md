@@ -1,4 +1,8 @@
-# Vorbereitete gezielte Prüfungen
+# Tests and historical test plans
+
+Current release: **28 tests per target** for 10.11.11/net9 and 12.4.0/net10. Use [the dual-platform commands](../docs/development.md). Focused M2 CLI scenarios: `scripts/verify-ui-m2-lifecycle.js`, `verify-ui-m2-snapshot.js`, `verify-ui-m2-stale.js` and `verify-ui-review.js`; see [review evidence](../docs/m2-review.md). The M1 procedures below are historical: `verify-ui.js` still targets the removed Reload control and is not the current dashboard check. Diagnostic Sessions/anonymization remain future work.
+
+## Historical M1 procedures
 
 M1 besitzt 26 ausführbare xUnit-Fälle unter `Jellyfin.Plugin.LogManager.Tests`: `dotnet test -c Release`. Kleine synthetische Dateien werden in temporären Verzeichnissen erzeugt. Kein zusätzlicher UI-Test-Runner und keine CI. Die folgende Matrix umfasst außerdem vorbereitete M2/M3-Fälle, die ausdrücklich noch nicht implementiert sind.
 

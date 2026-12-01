@@ -1,6 +1,8 @@
 # Architektur – Jellyfin Log Manager
 
-Stand: 30.11.2026. M1 ist implementiert; [Umsetzungs- und Prüfnachweis](m1.md) beschreibt den tatsächlichen Stand. Die Abschnitte zu Diagnostic Sessions und Anonymisierung bleiben Entwürfe für M2/M3. Ziel: Server und Web 10.11.11, Assembly `Jellyfin.Plugin.LogManager`, Version `0.1.0.0`. Eigenständiges Plugin ohne ATC-Abhängigkeit. Quellen und geprüfte Revisionen: [Recherche](research.md).
+Aktueller veröffentlichter Stand: v0.1.1 für Jellyfin 10.11.11/net9 (0.1.1.0) und 12.4.0/net10 (0.1.1.1). Siehe [Dual-Platform-Nachweise](m2.0.md), [Review](m2-review.md) und [Entwicklungsleitfaden](development.md). Die folgende ursprüngliche M1-Architektur bleibt als Herkunft erhalten; Diagnostic Sessions und Anonymisierung bleiben Entwürfe.
+
+Historischer M1-Stand vom 30.11.2026: M1 ist implementiert; [Umsetzungs- und Prüfnachweis](m1.md) beschreibt den tatsächlichen Stand. Die Abschnitte zu Diagnostic Sessions und Anonymisierung bleiben Entwürfe für M2/M3. Ziel: Server und Web 10.11.11, Assembly `Jellyfin.Plugin.LogManager`, Version `0.1.0.0`. Eigenständiges Plugin ohne ATC-Abhängigkeit. Quellen und geprüfte Revisionen: [Recherche](research.md).
 
 ## 1. Entscheidung zur Dashboard-Integration
 
@@ -95,4 +97,4 @@ Streaming-Decoder muss über Puffergrenzen hinweg korrekt arbeiten. Außergewöh
 
 ## 10. Nachweise und Grenzen
 
-M1-Nachweise unter Windows: authentifizierter ZIP-Transport, echter HTTP-Clipboard-/Download-Fallback, Grenzen/Abbruch, native Menü-/Lifecycle-Integration, Dateiaustausch/Rotation und gestreamter 128-MiB-Export. Der Linux-Handle-Adapter ist gezielt unter musl mit statx, Identitätswechsel, Symlink-Abweisung, Rotation, Append und Truncate geprüft; ein vollständiger Linux-Jellyfin-Laufzeitnachweis steht aus. Details: [m1.md](m1.md). Diagnostic-Session-Abdeckung und Anonymisierung bleiben spätere Prüftore. Andere Jellyfin-Versionen als 10.11.11 sind keine zugesagte Unterstützung.
+M1-Nachweise unter Windows: authentifizierter ZIP-Transport, echter HTTP-Clipboard-/Download-Fallback, Grenzen/Abbruch, native Menü-/Lifecycle-Integration, Dateiaustausch/Rotation und gestreamter 128-MiB-Export. Der Linux-Handle-Adapter ist gezielt unter musl mit statx, Identitätswechsel, Symlink-Abweisung, Rotation, Append und Truncate geprüft; ein vollständiger Linux-Jellyfin-Laufzeitnachweis steht aus. Details: [m1.md](m1.md). Diagnostic-Session-Abdeckung und Anonymisierung bleiben spätere Prüftore. Zusätzlich ist 12.4.0 nativ unter Windows geprüft (siehe m2.0.md); andere Jellyfin-Versionen sind nicht zugesagt.
